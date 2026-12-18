@@ -65,6 +65,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (event.target == modal) closeModal();
     };
 
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && modal && modal.style.display === "block") {
+            closeModal();
+        }
+    });
+
     // --- 3. MENÚ MÓVIL (TRES RAYITAS) ---
     const menuToggle = document.getElementById("menuToggle");
     const navWrapper = document.getElementById("navWrapper");
@@ -92,9 +98,10 @@ document.addEventListener("DOMContentLoaded", () => {
         };
     });
 
-    // --- 4. HEADER SCROLL (CAMBIO DE LOGO) ---
+    // --- 4. HEADER SCROLL (CAMBIO DE LOGO) Y BOTÓN VOLVER ARRIBA ---
     const header = document.getElementById("mainHeader");
     const logo = document.getElementById("navLogo");
+    const backToTopBtn = document.getElementById("backToTop");
 
     window.onscroll = () => {
         if (window.scrollY > 100) {
@@ -104,5 +111,19 @@ document.addEventListener("DOMContentLoaded", () => {
             header.classList.remove("scrolled");
             if (logo) logo.src = "assets/logos/logo-blanco.png";
         }
+
+        if (backToTopBtn) {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add("visible");
+            } else {
+                backToTopBtn.classList.remove("visible");
+            }
+        }
     };
+
+    if (backToTopBtn) {
+        backToTopBtn.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    }
 });
